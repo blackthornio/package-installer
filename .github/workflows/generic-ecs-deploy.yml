@@ -48,14 +48,14 @@ jobs:
 
       - name: Update task definition
         id: task
-        uses: aws-actions/amazon-ecs-render-task-definition@8d79160660ad39c402a16e5fc7cd2a32e8f7d6b7 # v.1.9.1
+        uses: aws-actions/amazon-ecs-render-task-definition@8d79160660ad39c402a16e5fc7cd2a32e8f7d6b7 # v1.9.1
         with:
           task-definition: task-definition.json
           container-name: ${{ inputs.PACKAGE }}
           image: ${{ inputs.IMAGE }}
 
       - name: Deploy task definition and update service
-        uses: aws-actions/amazon-ecs-deploy-task-definition@c465972ecbd160473f22e683363b422a5412a3de # v2
+        uses: aws-actions/amazon-ecs-deploy-task-definition@c465972ecbd160473f22e683363b422a5412a3de # v2.6.3
         with:
           task-definition: ${{ steps.task.outputs.task-definition }}
           cluster: ${{ inputs.ESC_CLUSTER_NAME }}
